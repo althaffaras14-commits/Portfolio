@@ -495,3 +495,12 @@ footer p {
         transition-duration: 0.01ms !important;
     }
 }
+.contact-info a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
