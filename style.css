@@ -1,0 +1,497 @@
+
+/* ==========================================
+   ALTHAF FARAS - MECHANICAL PORTFOLIO
+   DARK CINEMATIC INDUSTRIAL DESIGN
+========================================== */
+
+:root {
+    --navy: #071426;
+    --card: #10243c;
+    --blue: #16b9f4;
+    --white: #f5f8fc;
+    --muted: #b9c7d8;
+    --border: #203a55;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #020711;
+    color: var(--white);
+    line-height: 1.7;
+}
+
+.portfolio-shell {
+    max-width: 1500px;
+    margin: auto;
+    background: var(--navy);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+
+/* NAVIGATION */
+
+.site-navbar {
+    padding: 14px 5%;
+    background: rgba(8, 23, 40, 0.97);
+    border-bottom: 1px solid #263b52;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: white !important;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    gap: 24px;
+}
+
+.nav-links .nav-link {
+    color: #e1e9f3;
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links .nav-link:hover,
+.nav-links .nav-link.active {
+    color: var(--blue);
+}
+
+.nav-links .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: var(--blue);
+    bottom: -9px;
+    left: 8px;
+    transition: 0.3s;
+}
+
+.nav-links .nav-link:hover::after,
+.nav-links .nav-link.active::after {
+    width: calc(100% - 16px);
+}
+
+.custom-toggler {
+    border: 1px solid var(--blue);
+}
+
+.custom-toggler:focus {
+    box-shadow: 0 0 0 3px #16b9f433;
+}
+
+.custom-toggler .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+
+/* HERO SECTION - FULL BACKGROUND IMAGE */
+
+.hero {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 75px 5%;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5, 18, 34, 0.10) 0%,
+            rgba(5, 18, 34, 0.05) 45%,
+            transparent 75%
+        ),
+        url("./images/Cinematic%20CNC%20Machining%20in%20Teal%20Tones.png");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 62%;
+    max-width: 720px;
+    animation: fadeUp 1s ease both;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.hero .eyebrow::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    margin-top: 15px;
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        transparent
+    );
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.15;
+    margin: 22px 0;
+    color: white;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero h2 {
+    color: white;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.hero .intro {
+    color: #d0ddeb;
+    font-size: 17px;
+    max-width: 530px;
+    margin-bottom: 30px;
+}
+
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.portfolio-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 9px;
+    background: linear-gradient(
+        100deg,
+        #20c5ed,
+        #078cf1
+    );
+    color: #061629;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.portfolio-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #16b9f455;
+    color: #061629;
+}
+
+.download-btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border: 1px solid #b9d9f5;
+    border-radius: 9px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background: #ffffff15;
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 85px 8%;
+    border-bottom: 1px solid var(--border);
+    background: #071426;
+}
+
+.section h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    color: white;
+}
+
+.section-description {
+    max-width: 850px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+
+/* SKILLS */
+
+.skill-card {
+    height: 100%;
+    padding: 24px 20px;
+    background: linear-gradient(
+        145deg,
+        #122943,
+        #0c1c30
+    );
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: #e3edf8;
+    font-weight: 600;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px #16b9f41a;
+    color: var(--blue);
+}
+
+
+/* EXPERIENCE AND EDUCATION */
+
+.experience-card {
+    padding: 28px;
+    margin: 22px 0;
+    background: linear-gradient(
+        120deg,
+        #122943,
+        #0c1c30
+    );
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.experience-card:hover {
+    transform: translateX(6px);
+    border-color: var(--blue);
+}
+
+.experience-card span {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.experience-card h3 {
+    color: white;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.experience-card h4 {
+    color: #9cb2ca;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.experience-card p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+
+/* CONTACT */
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 38px;
+}
+
+.contact > p:not(.eyebrow) {
+    max-width: 650px;
+    color: var(--muted);
+}
+
+.contact .portfolio-btn {
+    margin-top: 20px;
+}
+
+.contact-info {
+    margin-top: 20px;
+    color: var(--muted);
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 28px 15px;
+    text-align: center;
+    background: #081526;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: #8295aa;
+    font-size: 13px;
+    margin: 5px;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* TABLET */
+
+@media (max-width: 991px) {
+
+    .nav-links {
+        gap: 10px;
+        padding-top: 15px;
+    }
+
+    .nav-links .nav-link::after {
+        display: none;
+    }
+
+    .hero {
+        background-position: 57% center;
+    }
+
+    .hero-content {
+        width: 70%;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 650px;
+        padding: 55px 7%;
+        background-position: 63% center;
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            rgba(5, 18, 34, 0.93),
+            rgba(5, 18, 34, 0.62)
+        );
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 10vw, 52px);
+    }
+
+    .hero h2 {
+        font-size: 17px;
+    }
+
+    .hero .intro {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 60px 7%;
+    }
+
+    .section h2 {
+        font-size: 29px;
+    }
+
+    .hero-buttons {
+        align-items: flex-start;
+    }
+
+    .portfolio-btn,
+    .download-btn {
+        font-size: 14px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
